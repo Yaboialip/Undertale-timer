@@ -5,7 +5,7 @@ a = Analysis(
     ['undertale_shutdown_timer.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('heartbreak.mp4', '.'), ('heart.ico', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
