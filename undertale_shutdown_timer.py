@@ -78,11 +78,17 @@ def unpin_topmost():
         pass
 
 # ── Assets ────────────────────────────────────────────────────────────────────
+def get_base_dir():
+    """Works both as .py and as PyInstaller .exe (files extracted to _MEIPASS)."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return sys._MEIPASS          # PyInstaller temp folder
+    return os.path.dirname(os.path.abspath(__file__))
+
 def get_asset_path(filename):
     for p in [
-        os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), filename),
-        os.path.join(os.path.dirname(os.path.abspath(__file__)),    filename),
-        os.path.join(os.getcwd(), filename),
+        os.path.join(get_base_dir(), filename),                          # inside .exe / next to .py
+        os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), filename),  # next to .exe
+        os.path.join(os.getcwd(), filename),                             # cwd fallback
     ]:
         if os.path.isfile(p): return p
     return None
